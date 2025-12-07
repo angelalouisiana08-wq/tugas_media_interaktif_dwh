@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritma dan Pemrograman Dasar - Struktur Kontrol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .tujuan-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tujuan-list li {
+            padding: 12px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-example code {
+            font-size: 0.95em;
+        }
+
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .quiz-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .quiz-option.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .quiz-option.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        footer {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        footer p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .score-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Algoritma dan Pemrograman Dasar</h1>
+            <p class="subtitle">Struktur Kontrol (if-else, perulangan)</p>
+        </header>
+
+        <section class="section" id="tujuan">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            <ul class="tujuan-list">
+                <li>Memahami konsep struktur kontrol dalam pemrograman</li>
+                <li>Mampu menggunakan percabangan if-else untuk pengambilan keputusan</li>
+                <li>Mampu menerapkan perulangan (for, while, do-while) dalam program</li>
+                <li>Memahami kapan menggunakan jenis struktur kontrol yang tepat</li>
+                <li>Mampu membuat flowchart untuk struktur kontrol</li>
+            </ul>
+        </section>
+
+        <section class="section" id="materi">
+            <h2>📚 Materi Pembelajaran</h2>
+            
+            <h3>1. Struktur Percabangan (if-else)</h3>
+            <p>Struktur percabangan digunakan untuk membuat keputusan dalam program berdasarkan kondisi tertentu.</p>
+            
+            <h4>If Statement</h4>
+            <div class="code-example">
+                <code>if (kondisi) {
+    // kode yang dijalankan jika kondisi benar
+}</code>
+            </div>
+
+            <h4>If-Else Statement</h4>
+            <div class="code-example">
+                <code>if (kondisi) {
+    // kode jika kondisi benar
+} else {
+    // kode jika kondisi salah
+}</code>
+            </div>
+
+            <h4>If-Else If-Else Statement</h4>
+            <div class="code-example">
+                <code>if (kondisi1) {
+    // kode jika kondisi1 benar
+} else if (kondisi2) {
+    // kode jika kondisi2 benar
+} else {
+    // kode jika semua kondisi salah
+}</code>
+            </div>
+
+            <p><strong>Contoh Kasus:</strong> Menentukan nilai huruf berdasarkan skor</p>
+            <div class="code-example">
+                <code>let nilai = 85;
+
+if (nilai >= 90) {
+    console.log("Nilai A");
+} else if (nilai >= 80) {
+    console.log("Nilai B");
+} else if (nilai >= 70) {
+    console.log("Nilai C");
+} else {
+    console.log("Nilai D");
+}</code>
+            </div>
+
+            <h3>2. Perulangan (Loop)</h3>
+            <p>Perulangan digunakan untuk mengeksekusi blok kode berulang kali.</p>
+
+            <h4>For Loop</h4>
+            <p>Digunakan ketika jumlah iterasi sudah diketahui.</p>
+            <div class="code-example">
+                <code>for (let i = 0; i < 5; i++) {
+    console.log("Iterasi ke-" + i);
+}
+
+// Output:
+// Iterasi ke-0
+// Iterasi ke-1
+// Iterasi ke-2
+// Iterasi ke-3
+// Iterasi ke-4</code>
+            </div>
+
+            <h4>While Loop</h4>
+            <p>Digunakan ketika perulangan bergantung pada kondisi tertentu.</p>
+            <div class="code-example">
+                <code>let i = 0;
+while (i < 5) {
+    console.log("Nilai i: " + i);
+    i++;
+}</code>
+            </div>
+
+            <h4>Do-While Loop</h4>
+            <p>Mirip dengan while, tetapi kode dijalankan minimal satu kali.</p>
+            <div class="code-example">
+                <code>let i = 0;
+do {
+    console.log("Nilai i: " + i);
+    i++;
+} while (i < 5);</code>
+            </div>
+
+            <h3>3. Kapan Menggunakan Struktur Kontrol?</h3>
+            <p><span class="highlight">If-else</span>: Untuk pengambilan keputusan berdasarkan kondisi</p>
+            <p><span class="highlight">For</span>: Ketika jumlah perulangan sudah pasti</p>
+            <p><span class="highlight">While</span>: Ketika perulangan bergantung pada kondisi yang belum pasti</p>
+            <p><span class="highlight">Do-While</span>: Ketika kode harus dijalankan minimal sekali</p>
+        </section>
+
+        <section class="section" id="quiz">
+            <h2>📝 Quiz Interaktif</h2>
+            <p>Uji pemahaman Anda tentang struktur kontrol!</p>
+
+            <div class="quiz-question">
+                <p><strong>Soal 1:</strong> Struktur kontrol apa yang digunakan untuk membuat keputusan berdasarkan kondisi?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="1" data-answer="a">A. For loop</button>
+                    <button class="quiz-option" data-question="1" data-answer="b">B. If-else</button>
+                    <button class="quiz-option" data-question="1" data-answer="c">C. While loop</button>
+                    <button class="quiz-option" data-question="1" data-answer="d">D. Do-while</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Soal 2:</strong> Perulangan mana yang paling tepat jika jumlah iterasi sudah diketahui?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="2" data-answer="a">A. For loop</button>
+                    <button class="quiz-option" data-question="2" data-answer="b">B. If-else</button>
+                    <button class="quiz-option" data-question="2" data-answer="c">C. While loop</button>
+                    <button class="quiz-option" data-question="2" data-answer="d">D. Switch</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Soal 3:</strong> Apa perbedaan utama antara while dan do-while?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="3" data-answer="a">A. Tidak ada perbedaan</button>
+                    <button class="quiz-option" data-question="3" data-answer="b">B. Do-while lebih cepat</button>
+                    <button class="quiz-option" data-question="3" data-answer="c">C. Do-while dijalankan minimal sekali</button>
+                    <button class="quiz-option" data-question="3" data-answer="d">D. While tidak memerlukan kondisi</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Soal 4:</strong> Apa output dari kode berikut?<br>
+                <code style="background: #f0f0f0; padding: 5px; border-radius: 3px;">for(let i=0; i<3; i++) { console.log(i); }</code></p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="4" data-answer="a">A. 0 1 2</button>
+                    <button class="quiz-option" data-question="4" data-answer="b">B. 1 2 3</button>
+                    <button class="quiz-option" data-question="4" data-answer="c">C. 0 1 2 3</button>
+                    <button class="quiz-option" data-question="4" data-answer="d">D. 1 2</button>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Soal 5:</strong> Struktur kontrol mana yang paling tepat untuk validasi input pengguna yang terus berulang hingga valid?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-question="5" data-answer="a">A. For loop</button>
+                    <button class="quiz-option" data-question="5" data-answer="b">B. If-else</button>
+                    <button class="quiz-option" data-question="5" data-answer="c">C. While loop atau do-while</button>
+                    <button class="quiz-option" data-question="5" data-answer="d">D. Switch case</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkAnswers()">Lihat Hasil</button>
+            
+            <div class="result" id="result"></div>
+        </section>
+
+        <footer>
+            <h3 style="color: #667eea; margin-bottom: 15px;">Tentang Pembuat</h3>
+            <p><strong>Nama:</strong> Darren Wilson Hadi</p>
+            <p><strong>Absen:</strong> 6</p>
+            <p><strong>Kelas:</strong> XII A</p>
+            <p style="margin-top: 20px; color: #999; font-size: 0.9em;">© 2024 - Website Pembelajaran Interaktif</p>
+        </footer>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            1: 'b',
+            2: 'a',
+            3: 'c',
+            4: 'a',
+            5: 'c'
+        };
+
+        let userAnswers = {};
+
+        document.querySelectorAll('.quiz-option').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const answer = this.dataset.answer;
+                
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                userAnswers[question] = answer;
+            });
+        });
+
+        function checkAnswers() {
+            if (Object.keys(userAnswers).length < 5) {
+                const result = document.getElementById('result');
+                result.className = 'result show error';
+                result.innerHTML = '⚠️ Mohon jawab semua soal terlebih dahulu!';
+                return;
+            }
+
+            let score = 0;
+            
+            for (let question in correctAnswers) {
+                const buttons = document.querySelectorAll(`[data-question="${question}"]`);
+                buttons.forEach(btn => {
+                    btn.classList.remove('selected');
+                    if (btn.dataset.answer === correctAnswers[question]) {
+                        btn.classList.add('correct');
+                    } else if (btn.dataset.answer === userAnswers[question]) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+                
+                if (userAnswers[question] === correctAnswers[question]) {
+                    score++;
+                }
+            }
+
+            const result = document.getElementById('result');
+            result.className = 'result show ' + (score >= 3 ? 'success' : 'error');
+            
+            let message = `<div class="score-display">Skor Anda: ${score}/5</div>`;
+            
+            if (score === 5) {
+                message += '<p>🎉 Sempurna! Anda sangat memahami materi!</p>';
+            } else if (score >= 3) {
+                message += '<p>✅ Bagus! Pemahaman Anda cukup baik!</p>';
+            } else {
+                message += '<p>📖 Pelajari kembali materinya ya!</p>';
+            }
+            
+            result.innerHTML = message;
+
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.style.pointerEvents = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
